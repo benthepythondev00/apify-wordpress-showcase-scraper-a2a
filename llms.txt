@@ -1,0 +1,51 @@
+# WordPress Showcase Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the WordPress Showcase Scraper Apify Actor, returning normalized showcased website rows and a deterministic site summary.
+
+## What it is
+
+WordPress Showcase Scraper A2A is a self-hostable A2A v1.0 agent that wraps the public Apify Actor at https://apify.com/benthepythondev/wordpress-showcase-scraper. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `wpshowcase.search_sites`: scrape WordPress Showcase, category or search page URLs through the Apify Actor. Input fields are searchUrls (array of 1 to 20 http(s) page URLs, default ["https://wordpress.org/showcase/"]) and maxResults (integer 1 to 1000 rows per URL, default 10). Returns normalized rows with source, kind, index, title, url, description, company, input_url, source_url and raw when the page exposes structured JSON or JSON-LD.
+- `wpshowcase.site_summary`: run the same request and compute result count, unique URL count, counts by kind, input page URL and final source URL, domain counts with sorted unique domains and top domains, description length statistics (min, max, mean, median), missing value counts for the core output fields and a first-row digest from the returned rows only.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-wordpress-showcase-scraper-a2a.git
+cd apify-wordpress-showcase-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every successful request runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Product page and live pricing: https://apify.com/benthepythondev/wordpress-showcase-scraper
+- Source: https://github.com/benthepythondev00/apify-wordpress-showcase-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"searchUrls":["https://wordpress.org/showcase/"],"maxResults":10}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or the WordPress Foundation.

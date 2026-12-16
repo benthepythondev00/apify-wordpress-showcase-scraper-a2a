@@ -1,0 +1,85 @@
+{
+  "name": "WordPress Showcase Scraper - Website Examples",
+  "description": "Scrape WordPress Showcase pages and extract showcased sites, URLs, descriptions and web-design intelligence.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-wordpress-showcase-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.5",
+  "documentationUrl": "https://apify.com/benthepythondev/wordpress-showcase-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "wpshowcase.search_sites",
+      "name": "Scrape WordPress Showcase websites",
+      "description": "Run the WordPress Showcase Scraper Apify Actor for one or more showcase, category or search page URLs and return normalized showcased website records: title, url, description, company, kind, source, input_url and source_url, plus raw when the page exposes structured JSON or JSON-LD. Maps directly to the Apify Actor input schema: searchUrls (array of public page URLs, default https://wordpress.org/showcase/) and maxResults (1 to 1000 rows per URL, default 10). The Actor fetches each public page over HTTP and extracts showcase links plus JSON-LD and embedded structured data. The Actor needs no login or API key. The A2A server reads at most 5000 dataset rows per task.",
+      "tags": [
+        "wordpress",
+        "wordpress-showcase",
+        "website-examples",
+        "web-design",
+        "directory",
+        "scraping",
+        "apify"
+      ],
+      "examples": [
+        "Scrape the WordPress Showcase and return 10 website examples",
+        "List showcased websites from https://wordpress.org/showcase/ limit 25",
+        "{\"searchUrls\": [\"https://wordpress.org/showcase/\"], \"maxResults\": 10}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "wpshowcase.site_summary",
+      "name": "Summarize WordPress Showcase website results",
+      "description": "Run the same WordPress Showcase Scraper request and return deterministic findings computed only from the returned rows: result count, unique URL count, counts by kind, input page URL and final source URL, domain counts with sorted unique domains and top domains, description length statistics (min, max, mean, median), missing value counts for the core output fields and a first-row digest. No figure is estimated or invented.",
+      "tags": [
+        "wordpress-showcase-summary",
+        "website-examples",
+        "domains",
+        "directory-analytics",
+        "apify"
+      ],
+      "examples": [
+        "Summarize the WordPress Showcase websites from https://wordpress.org/showcase/",
+        "Breakdown of domains and missing fields for the WordPress Showcase",
+        "{\"skill\": \"wpshowcase.site_summary\", \"searchUrls\": [\"https://wordpress.org/showcase/\"], \"maxResults\": 10}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-Z7jiWaD37l9zmwwx8-aeafpFDMPR-pypi-scraper.png"
+}
